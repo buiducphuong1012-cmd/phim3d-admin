@@ -1,0 +1,25 @@
+# Render Blueprint cho trang admin Phim3D.
+# Dùng: Render Dashboard -> New -> Blueprint -> chọn repo này. Render đọc file này và tạo service.
+# Lúc tạo, Render sẽ hỏi giá trị các biến có "sync: false" (MONGODB_URI, ADMIN_PASSWORD). Không ghi các giá trị đó vào đây.
+# MongoDB phải là Atlas (Network Access cho phép IP outbound của Render hoặc 0.0.0.0/0).
+services:
+  - type: web
+    name: phim3d-admin
+    runtime: docker
+    region: singapore          # cùng vùng với phim3d-web; không đổi được sau khi tạo
+    plan: free                 # free: ngủ sau 15 phút không có truy cập
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeployTrigger: commit  # push lên nhánh chính là tự deploy
+    envVars:
+      - key: MONGODB_URI       # giống phim3d-web, nhập trên Dashboard (không ghi vào git)
+        sync: false
+      - key: MONGODB_DB        # phải trùng với web và crawler
+        value: film3d
+      - key: ADMIN_USER
+        value: admin
+      - key: ADMIN_PASSWORD    # trang mở ra Internet: đặt mật khẩu dài, ngẫu nhiên
+        sync: false
+      - key: WEB_URL           # link "Xem trên web"
+        value: https://phim3d-web.onrender.com

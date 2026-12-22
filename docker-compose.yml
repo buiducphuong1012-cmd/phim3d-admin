@@ -1,0 +1,19 @@
+# Trang admin Phim3D.   docker compose up -d --build   ->  http://localhost:3002
+# MongoDB: dùng chung với web phim và crawler (Atlas, hoặc MongoDB local do repo phim3d-web chạy, xem .env.example).
+services:
+  admin:
+    build: .
+    image: phim3d-admin
+    env_file: .env
+    environment:
+      PORT: "3002"
+    ports:
+      - "${ADMIN_BIND:-127.0.0.1}:3002:3002"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    restart: unless-stopped

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Người dùng · Phim3D Admin</title>
+<script src="/static/theme.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="/static/app.css" rel="stylesheet">
+</head>
+<body>
+<aside id="side"></aside>
+<main id="main">
+  <h1>Người dùng</h1>
+  <section><div class="filters u">
+    <input id="q" type="search" placeholder="Tìm theo tên hoặc email" aria-label="Tìm người dùng" maxlength="120" autocomplete="off">
+    <select data-f="state" aria-label="Trạng thái"><option value="">Mọi trạng thái</option><option value="active">Hoạt động</option><option value="blocked">Bị chặn</option></select>
+    <select data-f="sort" aria-label="Sắp xếp"><option value="">Mới đăng ký</option><option value="name">Tên A-Z</option><option value="email">Email A-Z</option></select>
+  </div></section>
+  <section id="list"><p class="empty">Đang tải...</p></section>
+</main>
+
+<dialog id="edit" aria-labelledby="edTitle"><form id="uf" novalidate>
+  <h2 id="edTitle">Sửa người dùng</h2>
+  <label for="f_name">Tên hiển thị</label><input id="f_name" maxlength="40" autocomplete="off" autofocus>
+  <label for="f_email">Email (dùng để đăng nhập)</label><input id="f_email" type="email" maxlength="120" autocomplete="off">
+  <p class="small mute">Đổi email thì người này phải đăng nhập bằng email mới. Bình luận cũ vẫn giữ tên cũ.</p>
+  <p class="err" id="edErr" role="alert"></p>
+  <div class="acts"><button>Lưu</button><button type="button" class="o" data-close>Huỷ</button></div>
+</form></dialog>
+
+<dialog id="block" aria-labelledby="blTitle">
+  <h2 id="blTitle">Chặn người dùng</h2>
+  <p>Chặn <b id="blWho"></b>?</p>
+  <p>Người này bị đăng xuất ngay và không đăng nhập lại được bằng tài khoản này. Bình luận, danh sách phim và lịch sử xem được giữ nguyên, bỏ chặn là dùng lại như cũ.</p>
+  <p class="note">Web cho khách xem phim và bình luận không cần đăng nhập, nên người bị chặn vẫn làm được những việc đó như khách.</p>
+  <p class="err" id="blErr" role="alert"></p>
+  <div class="acts"><button type="button" class="o" data-close autofocus>Không chặn</button><button type="button" class="danger" id="blockGo">Chặn</button></div>
+</dialog>
+
+<div id="toast" role="status"></div>
+<script src="/static/app.js"></script>
+<script src="/static/nguoi-dung.js"></script>
+</body>
+</html>

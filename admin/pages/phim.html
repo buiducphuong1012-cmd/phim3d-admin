@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Danh sách phim · Phim3D Admin</title>
+<script src="/static/theme.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="/static/app.css" rel="stylesheet">
+</head>
+<body>
+<aside id="side"></aside>
+<main id="main">
+  <h1>Danh sách phim</h1>
+  <section><div class="filters">
+    <input id="q" type="search" placeholder="Tìm theo tên hoặc thể loại (không dấu cũng được)" aria-label="Tìm phim" maxlength="100" autocomplete="off">
+    <select data-f="type" aria-label="Loại phim"><option value="">Mọi loại</option></select>
+    <select data-f="state" aria-label="Trạng thái"><option value="">Mọi trạng thái</option><option value="visible">Đang hiện</option><option value="hidden">Tạm ẩn</option><option value="empty">Chưa có tập hiện</option></select>
+    <select data-f="sort" aria-label="Sắp xếp"><option value="">Mới thêm</option><option value="updated">Mới cập nhật</option><option value="views">Xem nhiều</option><option value="title">Tên A-Z</option></select>
+  </div></section>
+  <section id="list"><p class="empty">Đang tải...</p></section>
+</main>
+
+<dialog id="edit" aria-labelledby="edTitle"><form id="ef" novalidate>
+  <h2 id="edTitle">Sửa phim</h2>
+  <label for="f_title">Tên phim</label><input id="f_title" maxlength="200" autofocus>
+  <label for="f_origin_title">Tên gốc</label><input id="f_origin_title" maxlength="200">
+  <div class="row">
+    <div><label for="f_type">Loại</label><select id="f_type"></select></div>
+    <div><label for="f_year">Năm</label><input id="f_year" type="number" min="1900" max="2100"></div>
+    <div><label for="f_quality">Chất lượng</label><input id="f_quality" list="qualities" maxlength="20"><datalist id="qualities"><option>HD</option><option>4K</option><option>3D</option><option>SD</option></datalist></div>
+    <div><label for="f_rating">Điểm (0-10)</label><input id="f_rating" type="number" min="0" max="10" step="0.1"></div>
+    <div><label for="f_status">Tình trạng</label><select id="f_status"><option value="ongoing">Đang ra</option><option value="completed">Hoàn thành</option></select></div>
+  </div>
+  <label for="f_genres">Thể loại (cách nhau dấu phẩy)</label><input id="f_genres">
+  <label for="f_description">Mô tả</label><textarea id="f_description" maxlength="3000"></textarea>
+  <label for="f_poster_url">Link poster (ảnh dọc)</label><input id="f_poster_url" maxlength="1000">
+  <label for="f_banner_url">Link banner (ảnh ngang)</label><input id="f_banner_url" maxlength="1000">
+  <fieldset><legend>Lịch chiếu</legend><div class="days" id="f_days"></div></fieldset>
+  <p class="err" id="edErr" role="alert"></p>
+  <div class="acts"><button>Lưu</button><button type="button" class="o" data-close>Huỷ</button></div>
+</form></dialog>
+
+<dialog id="del" aria-labelledby="delTitle">
+  <h2 id="delTitle">Xoá phim</h2>
+  <div id="delBody"></div>
+  <p class="err" id="delErr" role="alert"></p>
+  <div class="acts"><button type="button" class="o" data-close autofocus>Không xoá</button><button type="button" class="o" id="delHide">Chỉ tạm ẩn</button><button type="button" class="danger" id="delGo">Xoá vĩnh viễn</button></div>
+</dialog>
+
+<div id="toast" role="status"></div>
+<script src="/static/app.js"></script>
+<script src="/static/phim.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tập phim · Phim3D Admin</title>
+<script src="/static/theme.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="/static/app.css" rel="stylesheet">
+</head>
+<body>
+<aside id="side"></aside>
+<main id="main">
+  <div id="body"><p class="empty">Đang tải...</p></div>
+  <div class="savebar" id="savebar" role="status" hidden><p><b>Chưa lưu:</b> <span id="saveText"></span><span class="err" id="saveErr"></span></p><button type="button" data-save>Lưu thay đổi</button><button type="button" class="o" data-undo>Bỏ thay đổi</button></div>
+</main>
+
+<dialog id="edit" aria-labelledby="edTitle"><form id="ef" novalidate>
+  <h2 id="edTitle">Sửa tập</h2>
+  <label for="f_name">Tên tập</label><input id="f_name" maxlength="100" autocomplete="off" autofocus>
+  <label for="f_duration_min">Thời lượng (phút)</label><input id="f_duration_min" type="number" min="0" max="1440">
+  <label for="f_video_url">Link video</label><input id="f_video_url" type="url" maxlength="2000" autocomplete="off">
+  <p class="err" id="edErr" role="alert"></p>
+  <div class="acts"><button>Lưu</button><button type="button" class="o" data-close>Huỷ</button></div>
+</form></dialog>
+
+<dialog id="split" data-noask aria-labelledby="spTitle"><form id="sf" novalidate>
+  <h2 id="spTitle"></h2>
+  <div class="row">
+    <div><label for="s_from">Từ tập</label><select id="s_from" autofocus></select></div>
+    <div><label for="s_to">Đến tập</label><select id="s_to"></select></div>
+    <div><label for="s_season">Sang phần</label><input id="s_season" type="number" min="1" max="100"></div>
+  </div>
+  <label for="s_mode">Số tập ở phần mới</label>
+  <select id="s_mode"><option value="new">Đánh số lại cho liền nhau</option><option value="keep">Giữ số cũ</option></select>
+  <div class="preview" id="spPreview" role="status"></div>
+  <p class="err" id="spErr" role="alert"></p>
+  <div class="acts"><button>Chuyển</button><button type="button" class="o" data-close>Huỷ</button></div>
+  <p class="small mute">Bấm Chuyển để xem kết quả trong danh sách. Web chỉ đổi sau khi bấm Lưu thay đổi.</p>
+</form></dialog>
+
+<div id="toast" role="status"></div>
+<script src="/static/app.js"></script>
+<script src="/static/tap-phim.js"></script>
+</body>
+</html>
