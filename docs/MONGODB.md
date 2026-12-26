@@ -35,7 +35,8 @@ created_at, updated_at: datetime
 seasons: [{
   number: int, release_date: "YYYY-MM-DD",
   episodes: [{number: int, name: str, duration_min: int, video_url: str, sub: "vietsub" | "thuyetminh",
-              source: str, hf_path: str, origin_url: str, hidden: bool}]   (hidden: không có = false)
+              source: str, hf_path: str, origin_url: str, hidden: bool,
+              release_date?: "YYYY-MM-DD"}]   (hidden: không có = false; release_date: không có = lấy của phần)
 }]
 ```
 
@@ -47,6 +48,9 @@ Quy tắc:
   Crawler tải lại một tập đã có thì giữ `name` và `hidden` của tập đó.
 - Tập không có id riêng: `jobs`, `history`, `notifications`, `comments`, `reports` trỏ tới tập bằng `(season, episode)`.
   Đổi số tập thì phải đổi cả ở những nơi này. Số phần, số tập có thể không liền nhau (phần 1, 3; tập 1, 2, 5).
+- `release_date` của tập: crawler ghi ngày tải xong (giờ Việt Nam) khi thêm tập mới; admin chuyển tập sang phần khác thì ghi
+  ngày đang hiện vào tập nếu chưa có. Web ưu tiên ngày của tập, không có (tập cũ) thì lấy ngày của phần.
+  Crawler tải lại tập đã có thì không đổi ngày.
 - Đổi số tập không đổi `hf_path`, nên tên file có thể khác số tập. Crawler phải kiểm tra đường dẫn sắp upload không phải là
   `hf_path` của tập khác, nếu phải thì dùng tên `tap-{n}-{id job}.mp4`.
 - Admin sửa thông tin phim thì không đổi `slug` (nằm trong link và đường dẫn file Hugging Face) và `updated_at`.

@@ -68,6 +68,7 @@ tải một tập mới vào số vừa bỏ trống sẽ **ghi đè video** c�
   chen vào chỗ đó, các tập khác dồn đi, không ghi đè. MongoDB có transaction (Atlas, replica set) thì được hết hoặc không
   đổi gì; MongoDB một máy lẻ thì số tập vẫn trọn vẹn, nhưng mất điện đúng lúc lưu thì lịch sử xem có thể còn số cũ. Lịch sử xem,
   thông báo, bình luận, báo lỗi và job crawler đi theo tập. Tên mặc định "Tập N" đổi theo số, tên tự đặt giữ nguyên.
+  Tập chuyển sang phần khác giữ ngày ra mắt đang hiện.
   Link cũ tới số tập cũ sẽ mở tập đang mang số đó. Không đổi được khi crawler đang tải đúng tập này.
 - **Xoá**: không lấy lại được. Mất cả bình luận, lịch sử xem, thông báo, báo lỗi và lượt xem của phim. Video trên Hugging Face
   **không** bị xoá; danh sách file nằm trong collection `deleted_movies`. Không xoá được khi crawler đang tải tập của phim đó.

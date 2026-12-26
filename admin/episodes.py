@@ -157,8 +157,11 @@ async def _rearrange(movie_id: int, moves: dict[tuple, tuple], was: dict, sessio
                 ep["name"] = f"Tập {b[1]}"
             ep["number"] = b[1]
             names[a] = before, ep.get("name", "")
+            date = ep.get("release_date") or by_number[a[0]].get("release_date", "")
+            if a[0] != b[0] and date:  # sang phần khác: ghi ngày đang hiện vào tập, không thì web hiện ngày của phần mới
+                ep["release_date"] = date
             if b[0] not in by_number:
-                by_number[b[0]] = {"number": b[0], "release_date": by_number[a[0]].get("release_date", ""), "episodes": []}
+                by_number[b[0]] = {"number": b[0], "release_date": date, "episodes": []}
                 seasons.append(by_number[b[0]])
             by_number[b[0]]["episodes"].append(ep)
         for s in seasons:
